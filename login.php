@@ -117,14 +117,14 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
           content="width=device-width, initial-scale=1.0">
 
     <title>Manager Login</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2">
 </head>
 
-<body>
+<body class="manager-page">
 
 <?php include 'includes/header.inc'; ?>
 
-<main style="max-width: 450px; margin: 60px auto; padding: 25px;">
+<main class="manager-login">
 
     <h1>Manager Login</h1>
 

@@ -2228,3 +2228,481 @@ nav a[aria-current="page"] {
         text-align: center;
     }
 }
+
+
+/* =========================================
+   CREATIVE DIGITAL MEDIA AGENCY
+   MANAGER LOGIN PAGE
+   ========================================= */
+
+/* PAGE LAYOUT */
+
+.manager-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #f7f7f0;
+}
+
+.manager-page .site-footer {
+    margin-top: auto;
+}
+
+
+/* LOGIN CARD */
+
+.manager-login {
+    width: 90%;
+    max-width: 450px;
+    margin: 70px auto;
+    padding: 40px;
+    background-color: #ffffff;
+    border: 1px solid #dfe5dc;
+    border-top: 6px solid #c4f36b;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+}
+
+
+/* LOGIN HEADING */
+
+.manager-login h1 {
+    margin-top: 0;
+    text-align: center;
+    color: #17231f;
+    font-size: 2rem;
+}
+
+.manager-login p {
+    text-align: center;
+    color: #5b6861;
+}
+
+
+/* FORM LABELS */
+
+.manager-login label {
+    font-weight: 700;
+    color: #17231f;
+}
+
+
+/* INPUT FIELDS */
+
+.manager-login input:not([type="hidden"]) {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #cbd5c7;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #17231f;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.manager-login input:focus {
+    border-color: #527e1c;
+    outline: 2px solid #527e1c;
+}
+
+
+/* LOGIN BUTTON */
+
+.manager-login button {
+    width: 100%;
+    padding: 14px;
+    background-color: #c4f36b;
+    color: #17231f;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.manager-login button:hover {
+    background-color: #17231f;
+    color: #ffffff;
+}
+
+
+/* RESPONSIVE DESIGN - PHONES */
+
+@media (max-width: 480px) {
+
+    .manager-login {
+        margin: 35px auto;
+        padding: 25px;
+    }
+
+}
+
+
+/* =========================================
+   CREATIVE DIGITAL MEDIA AGENCY
+   MANAGER DASHBOARD
+   ========================================= */
+
+
+/* DASHBOARD LAYOUT */
+
+.dashboard {
+    width: 92%;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0;
+}
+
+
+/* DASHBOARD BANNER */
+
+.dashboard-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 35px;
+    margin-bottom: 30px;
+    background-color: #17231f;
+    color: #ffffff;
+    border-radius: 12px;
+    border-bottom: 5px solid #c4f36b;
+}
+
+.dashboard-banner h1 {
+    margin: 0;
+    font-size: 2.2rem;
+    line-height: 1.2;
+}
+
+.dashboard-banner p {
+    margin: 10px 0 0;
+    color: #c4f36b;
+}
+
+
+/* MANAGEMENT PANELS */
+
+.dashboard .manager-panel {
+    padding: 30px;
+    margin-bottom: 25px;
+    background-color: #ffffff;
+    border: 1px solid #dfe5dc;
+    border-left: 5px solid #c4f36b;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+.dashboard .manager-panel h2 {
+    margin: 0 0 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #dfe5dc;
+    color: #17231f;
+    font-size: 1.4rem;
+}
+
+.dashboard .manager-panel p {
+    color: #5b6861;
+}
+
+
+/* FORM LAYOUT */
+
+.dashboard .manager-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 20px;
+}
+
+.dashboard .manager-field {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 180px;
+    min-width: 0;
+    gap: 8px;
+}
+
+.dashboard .manager-actions {
+    margin-top: 20px;
+}
+
+.dashboard label {
+    color: #17231f;
+    font-weight: 700;
+}
+
+
+/* INPUT FIELDS */
+
+.dashboard input:not([type="hidden"]),
+.dashboard select {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    margin: 0;
+    border: 1px solid #cbd5c7;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #17231f;
+    font-family: inherit;
+    font-size: 1rem;
+}
+
+.dashboard input:focus,
+.dashboard select:focus {
+    border-color: #527e1c;
+    outline: 2px solid #527e1c;
+}
+
+
+/* DASHBOARD BUTTONS */
+
+.dashboard button,
+.dashboard .manager-reset {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 6px;
+    background-color: #17231f;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    text-decoration: none;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.dashboard button:hover,
+.dashboard .manager-reset:hover {
+    background-color: #c4f36b;
+    color: #17231f;
+}
+
+.dashboard .dashboard-banner button {
+    background-color: #c4f36b;
+    color: #17231f;
+}
+
+.dashboard .dashboard-banner button:hover {
+    background-color: #ffffff;
+}
+
+
+/* DELETE APPLICATIONS */
+
+.dashboard .manager-danger {
+    border-left-color: #b91c1c;
+}
+
+.dashboard .manager-danger h2 {
+    color: #b91c1c;
+}
+
+.dashboard .manager-danger button {
+    background-color: #b91c1c;
+    color: #ffffff;
+}
+
+.dashboard .manager-danger button:hover {
+    background-color: #991b1b;
+    color: #ffffff;
+}
+
+
+/* EOI APPLICATIONS HEADER */
+
+.dashboard .manager-results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #dfe5dc;
+}
+
+.dashboard .manager-results-header h2 {
+    margin: 0;
+    padding: 0;
+    border: none;
+}
+
+.dashboard .manager-results-header .manager-reset {
+    background-color: #17231f;
+    color: #ffffff;
+}
+
+.dashboard .manager-results-header .manager-reset:hover {
+    background-color: #c4f36b;
+    color: #17231f;
+}
+
+
+/* APPLICATION RESULTS */
+
+.dashboard .manager-total {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 6px;
+    background-color: #e8f7cf;
+    color: #17231f;
+    font-weight: 700;
+}
+
+.dashboard .manager-empty {
+    padding: 35px 20px;
+    margin-top: 20px;
+    border: 1px dashed #cbd5c7;
+    border-radius: 8px;
+    background-color: #f7f7f0;
+    text-align: center;
+}
+
+.dashboard .manager-empty h3 {
+    margin: 0 0 10px;
+    color: #17231f;
+}
+
+.dashboard .manager-empty p {
+    margin: 0;
+}
+
+
+/* APPLICATION RESULTS TABLE */
+
+.dashboard .table-container {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 20px;
+}
+
+.dashboard table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+}
+
+.dashboard th {
+    padding: 15px;
+    background-color: #17231f;
+    color: #ffffff;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.dashboard td {
+    padding: 15px;
+    border: 1px solid #dfe5dc;
+    text-align: left;
+}
+
+.dashboard tbody tr:nth-child(even) {
+    background-color: #f7f7f0;
+}
+
+.dashboard tbody tr:hover {
+    background-color: #f0f8e5;
+}
+
+
+/* SUCCESS AND ERROR MESSAGES */
+
+.dashboard .success {
+    padding: 15px 20px;
+    background-color: #e8f7cf;
+    color: #365314;
+    border-left: 4px solid #527e1c;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.dashboard .error {
+    padding: 15px 20px;
+    background-color: #fee2e2;
+    color: #991b1b;
+    border-left: 4px solid #b91c1c;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+
+/* RESPONSIVE DESIGN - TABLETS */
+
+@media (max-width: 760px) {
+
+    .dashboard {
+        margin: 25px auto;
+    }
+
+    .dashboard-banner {
+        padding: 25px;
+    }
+
+    .dashboard-banner h1 {
+        font-size: 1.8rem;
+    }
+
+    .dashboard .manager-panel {
+        padding: 22px;
+    }
+
+    .dashboard .manager-fields {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dashboard .manager-field {
+        flex: auto;
+        width: 100%;
+    }
+
+    .dashboard .manager-fields button {
+        width: 100%;
+    }
+
+}
+
+
+/* RESPONSIVE DESIGN - PHONES */
+
+@media (max-width: 480px) {
+
+    .dashboard-banner {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: center;
+    }
+
+    .dashboard-banner button {
+        width: 100%;
+    }
+
+    .dashboard .manager-panel {
+        padding: 18px;
+    }
+
+    .dashboard .manager-results-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dashboard .manager-results-header .manager-reset {
+        width: 100%;
+    }
+
+    .dashboard th,
+    .dashboard td {
+        padding: 10px;
+        font-size: 0.9rem;
+    }
+
+}

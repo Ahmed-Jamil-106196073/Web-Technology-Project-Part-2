@@ -42,6 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($job_ref === "" || strlen($job_ref) > 5) {
             $error = "Enter a valid job reference.";
         } else {
+
             $stmt = $conn->prepare(
                 "DELETE FROM eoi WHERE job_ref = ?"
             );
@@ -84,7 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ? "Application status updated successfully."
                 : "No matching application or status unchanged.";
 
-                        $stmt->close();
+            $stmt->close();
         }
     }
 
@@ -94,8 +95,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     header("Location: manage.php", true, 303);
     exit();
 }
-
-// Search filters
 
 // Search filters
 $job_ref = trim($_GET['job_ref'] ?? '');
@@ -151,106 +150,70 @@ function escape($value) {
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
     <title>Manager Dashboard</title>
-    <link rel="stylesheet" href="style.css">
 
-    <style>
-        .dashboard {
-            max-width: 1200px;
-            margin: 40px auto;
-            padding: 25px;
-        }
+    <link rel="stylesheet" href="style.css?v=4">
 
-        .manager-panel {
-            background: #f5f5f5;
-            padding: 25px;
-            margin-bottom: 25px;
-            border-radius: 8px;
-        }
-
-        .dashboard input,
-        .dashboard select {
-            padding: 10px;
-            margin: 8px;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-        }
-
-        .dashboard button {
-            background: #17231f;
-            color: white;
-            padding: 12px 20px;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-        }
-
-        .dashboard button:hover {
-            background: #34443b;
-        }
-
-        .table-container {
-            overflow-x: auto;
-        }
-
-        .dashboard table {
-            width: 100%;
-            border-collapse: collapse;
-        }
-
-        .dashboard th,
-        .dashboard td {
-            padding: 12px;
-            border: 1px solid #ddd;
-            text-align: left;
-        }
-
-        .dashboard th {
-            background: #17231f;
-            color: white;
-        }
-
-        .success {
-            color: green;
-        }
-
-        .error {
-            color: red;
-        }
-    </style>
 </head>
 
-<body>
+<body class="manager-page">
 
 <?php include 'includes/header.inc'; ?>
 
 <main class="dashboard">
 
-    <h1>Manager Dashboard</h1>
-    <form action="logout.php" method="post">
-    <input type="hidden" name="csrf_token"
-           value="<?= escape($_SESSION['csrf_token']) ?>">
-    <button type="submit">Logout</button>
-</form>
+    <!-- Dashboard banner -->
+    <div class="dashboard-banner">
 
-    <p>Welcome,
-        <?= escape($_SESSION['manager_username']) ?>.
-    </p>
+        <div>
+
+            <h1>Manager Dashboard</h1>
+
+            <p>
+                Welcome,
+                <?= escape($_SESSION['manager_username']) ?>.
+            </p>
+
+        </div>
+
+        <form action="logout.php" method="post">
+
+            <input type="hidden" name="csrf_token"
+                   value="<?= escape($_SESSION['csrf_token']) ?>">
+
+            <button type="submit">Logout</button>
+
+        </form>
+
+    </div>
 
     <h2>Manage Job Applications</h2>
 
+    <!-- Success and error messages -->
     <?php if ($message !== ''): ?>
-        <p class="success"><?= escape($message) ?></p>
+
+        <p class="success" role="status">
+            <?= escape($message) ?>
+        </p>
+
     <?php endif; ?>
 
     <?php if ($error !== ''): ?>
-        <p class="error"><?= escape($error) ?></p>
+
+        <p class="error" role="alert">
+            <?= escape($error) ?>
+        </p>
+
     <?php endif; ?>
+
 
     <!-- Search and sort applications -->
     <section class="manager-panel">
@@ -259,55 +222,90 @@ function escape($value) {
 
         <form method="get" action="manage.php">
 
-            <label for="job_ref">Job Reference:</label>
-            <input type="text" id="job_ref"
-                   name="job_ref"
-                   value="<?= escape($job_ref) ?>">
+            <div class="manager-fields">
 
-            <label for="first_name">First Name:</label>
-            <input type="text" id="first_name"
-                   name="first_name"
-                   value="<?= escape($first_name) ?>">
+                <div class="manager-field">
 
-            <label for="last_name">Last Name:</label>
-            <input type="text" id="last_name"
-                   name="last_name"
-                   value="<?= escape($last_name) ?>">
+                    <label for="job_ref">
+                        Job Reference:
+                    </label>
 
-            <br>
+                    <input type="text"
+                           id="job_ref"
+                           name="job_ref"
+                           value="<?= escape($job_ref) ?>">
 
-            <label for="sort">Sort By:</label>
+                </div>
 
-            <select name="sort" id="sort">
+                <div class="manager-field">
 
-                <?php foreach ($allowed_sort as $field): ?>
+                    <label for="first_name">
+                        First Name:
+                    </label>
 
-                    <option value="<?= escape($field) ?>"
-                        <?= $sort === $field ? 'selected' : '' ?>>
+                    <input type="text"
+                           id="first_name"
+                           name="first_name"
+                           value="<?= escape($first_name) ?>">
 
-                        <?= escape($field) ?>
+                </div>
 
-                    </option>
+                <div class="manager-field">
 
-                <?php endforeach; ?>
+                    <label for="last_name">
+                        Last Name:
+                    </label>
 
-            </select>
+                    <input type="text"
+                           id="last_name"
+                           name="last_name"
+                           value="<?= escape($last_name) ?>">
 
-            <button type="submit">Search</button>
+                </div>
 
-            <a href="manage.php">List All EOIs</a>
+            </div>
+
+            <div class="manager-fields manager-actions">
+
+                <div class="manager-field">
+
+                    <label for="sort">Sort By:</label>
+
+                    <select name="sort" id="sort">
+
+                        <?php foreach ($allowed_sort as $field): ?>
+
+                            <option value="<?= escape($field) ?>"
+                                <?= $sort === $field ? 'selected' : '' ?>>
+
+                                <?= escape($field) ?>
+
+                            </option>
+
+                        <?php endforeach; ?>
+
+                    </select>
+
+                </div>
+
+                <button type="submit">Search</button>
+
+            </div>
 
         </form>
 
     </section>
 
+
     <!-- Delete applications -->
-    <section class="manager-panel">
+    <section class="manager-panel manager-danger">
 
         <h2>Delete Applications by Job Reference</h2>
 
-        <p>This permanently deletes all applications
-           matching the entered job reference.</p>
+        <p>
+            This permanently deletes all applications
+            matching the entered job reference.
+        </p>
 
         <form method="post" action="manage.php">
 
@@ -317,16 +315,30 @@ function escape($value) {
             <input type="hidden" name="action"
                    value="delete">
 
-            <label for="delete_ref">Job Reference:</label>
+            <div class="manager-fields">
 
-            <input type="text" id="delete_ref"
-                   name="delete_ref">
+                <div class="manager-field">
 
-            <button type="submit">Delete Applications</button>
+                    <label for="delete_ref">
+                        Job Reference:
+                    </label>
+
+                    <input type="text"
+                           id="delete_ref"
+                           name="delete_ref">
+
+                </div>
+
+                <button type="submit">
+                    Delete Applications
+                </button>
+
+            </div>
 
         </form>
 
     </section>
+
 
     <!-- Update application status -->
     <section class="manager-panel">
@@ -341,33 +353,65 @@ function escape($value) {
             <input type="hidden" name="action"
                    value="update">
 
-            <label for="eoi_number">EOI Number:</label>
+            <div class="manager-fields">
 
-            <input type="number" id="eoi_number"
-                   name="eoi_number">
+                <div class="manager-field">
 
-            <label for="status">New Status:</label>
+                    <label for="eoi_number">
+                        EOI Number:
+                    </label>
 
-            <select name="status" id="status">
+                    <input type="number"
+                           id="eoi_number"
+                           name="eoi_number">
 
-                <option value="New">New</option>
-                <option value="Current">Current</option>
-                <option value="Final">Final</option>
+                </div>
 
-            </select>
+                <div class="manager-field">
 
-            <button type="submit">Update Status</button>
+                    <label for="status">
+                        New Status:
+                    </label>
+
+                    <select name="status" id="status">
+
+                        <option value="New">New</option>
+
+                        <option value="Current">Current</option>
+
+                        <option value="Final">Final</option>
+
+                    </select>
+
+                </div>
+
+                <button type="submit">
+                    Update Status
+                </button>
+
+            </div>
 
         </form>
 
     </section>
 
+
     <!-- Display applications -->
     <section class="manager-panel">
 
-        <h2>EOI Applications</h2>
+        <div class="manager-results-header">
 
-        <p>Total results: <?= $result->num_rows ?></p>
+            <h2>EOI Applications</h2>
+
+            <a href="manage.php" class="manager-reset">
+                List All EOIs
+            </a>
+
+        </div>
+
+        <p class="manager-total">
+            Total results: <?= $result->num_rows ?>
+        </p>
 
         <?php if ($result->num_rows > 0): ?>
 
@@ -376,11 +420,19 @@ function escape($value) {
                 <table>
 
                     <thead>
+
                         <tr>
+
                             <?php foreach ($result->fetch_fields() as $field): ?>
-                                <th><?= escape($field->name) ?></th>
+
+                                <th>
+                                    <?= escape($field->name) ?>
+                                </th>
+
                             <?php endforeach; ?>
+
                         </tr>
+
                     </thead>
 
                     <tbody>
@@ -391,7 +443,9 @@ function escape($value) {
 
                                 <?php foreach ($row as $value): ?>
 
-                                    <td><?= escape($value) ?></td>
+                                    <td>
+                                        <?= escape($value) ?>
+                                    </td>
 
                                 <?php endforeach; ?>
 
@@ -407,7 +461,15 @@ function escape($value) {
 
         <?php else: ?>
 
-            <p>No applications found.</p>
+            <div class="manager-empty">
+
+                <h3>No applications found.</h3>
+
+                <p>
+                    There are no applications matching your search.
+                </p>
+
+            </div>
 
         <?php endif; ?>
 
@@ -418,6 +480,7 @@ function escape($value) {
 <?php include 'includes/footer.inc'; ?>
 
 </body>
+
 </html>
 
 <?php
