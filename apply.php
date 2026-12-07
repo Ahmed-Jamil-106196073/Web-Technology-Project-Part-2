@@ -1,25 +1,28 @@
-
 <?php
 /*
-    Group: HTML Warriors
+    Creative Digital Media Agency
+    Group 6 - HTML Warriors
+
+    Part 1 Application Form Developer: Taim Ataallah
+    Student ID: 106194433
 
     Part 2 EOI Integration: Abdulrahman Shehada
     Student ID: 106640017
 
-    This page connects the original application form
-    to process_eoi.php and displays errors and confirmations.
+    This page displays the job application form,
+    validation errors and EOI submission confirmation.
 */
 
 session_start();
 
 header('Cache-Control: no-store');
 
-// Create a security token for the form.
+// Create a security token.
 if (empty($_SESSION['eoi_token'])) {
     $_SESSION['eoi_token'] = bin2hex(random_bytes(32));
 }
 
-// Get messages returned from process_eoi.php.
+// Get messages from process_eoi.php.
 $flash = $_SESSION['eoi_flash'] ?? [];
 
 unset($_SESSION['eoi_flash']);
@@ -28,7 +31,7 @@ $errors = $flash['errors'] ?? [];
 $old = $flash['old'] ?? [];
 $success = $flash['success'] ?? null;
 
-// Make displayed information safe.
+// Escape displayed information.
 function escapeHtml($value): string
 {
     return htmlspecialchars(
@@ -38,7 +41,7 @@ function escapeHtml($value): string
     );
 }
 
-// Keep previously entered values when validation fails.
+// Keep previously entered values.
 function oldValue($field): string
 {
     global $old;
@@ -46,7 +49,7 @@ function oldValue($field): string
     return escapeHtml($old[$field] ?? '');
 }
 
-// Mark fields that contain errors.
+// Mark invalid fields.
 function invalidField($field): string
 {
     global $errors;
@@ -54,7 +57,7 @@ function invalidField($field): string
     return isset($errors[$field]) ? 'true' : 'false';
 }
 
-// Get the job reference from the Jobs page.
+// Get the job reference.
 $reference = $_GET['job_reference'] ?? '';
 
 if (
@@ -98,14 +101,14 @@ $selectedSkills = $old['skills'] ?? [];
           content="Job Application, Creative Digital Media Agency, Careers">
 
     <meta name="author"
-          content="HTML Warriors">
+          content="Taim Ataallah, Abdulrahman Shehada">
 
     <meta name="viewport"
           content="width=device-width, initial-scale=1.0">
 
     <title>Apply Now | Creative Digital Media Agency</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles/style.css?v=3">
 
     <style>
 
@@ -221,6 +224,54 @@ $selectedSkills = $old['skills'] ?? [];
             margin-top: 25px;
         }
 
+        /* Acknowledgement */
+
+        .apply-acknowledgement {
+            padding: 55px 0;
+            border-top: 1px solid #dce4da;
+            background-color: #f7f7f0;
+        }
+
+        .apply-acknowledgement-container {
+            width: 90%;
+            max-width: 1240px;
+            margin: 0 auto;
+        }
+
+        .apply-acknowledgement-inner {
+            padding-left: 25px;
+            border-left: 5px solid #527e1c;
+        }
+
+        .apply-acknowledgement h2 {
+            margin: 0 0 14px;
+            font-size: 1.8rem;
+            color: #17231f;
+        }
+
+        .apply-acknowledgement p {
+            max-width: 950px;
+            margin: 0 0 12px;
+            color: #4d5d54;
+        }
+
+        .apply-acknowledgement .eyebrow {
+            color: #365714;
+        }
+
+        /* Keyboard accessibility */
+
+        .application-section a:focus-visible,
+        .application-section button:focus-visible,
+        .application-section input:focus-visible,
+        .application-section select:focus-visible,
+        .application-section textarea:focus-visible {
+            outline: 3px solid #365714;
+            outline-offset: 4px;
+        }
+
+        /* Mobile devices */
+
         @media (max-width: 760px) {
 
             .eoi-success {
@@ -229,6 +280,10 @@ $selectedSkills = $old['skills'] ?? [];
 
             .eoi-confirmation-actions {
                 flex-direction: column;
+            }
+
+            .apply-acknowledgement {
+                padding: 40px 0;
             }
 
         }
@@ -243,7 +298,7 @@ $selectedSkills = $old['skills'] ?? [];
 
 <main>
 
-    <!-- Original hero section -->
+    <!-- Hero section -->
 
     <section class="hero">
 
@@ -358,7 +413,7 @@ $selectedSkills = $old['skills'] ?? [];
             </div>
 
 
-            <!-- Display validation errors -->
+            <!-- Validation errors -->
 
             <?php if (!empty($errors)): ?>
 
@@ -406,10 +461,7 @@ $selectedSkills = $old['skills'] ?? [];
             <?php endif; ?>
 
 
-            <!--
-                The form sends information to process_eoi.php.
-                novalidate allows PHP to handle validation.
-            -->
+            <!-- Application form -->
 
             <form action="process_eoi.php"
                   method="post"
@@ -547,6 +599,7 @@ $selectedSkills = $old['skills'] ?? [];
                                                <?= ($old['gender'] ?? '') === $gender
                                                    ? 'checked'
                                                    : '' ?>
+                                               aria-invalid="<?= invalidField('gender') ?>"
                                                required>
 
                                         <?= escapeHtml($gender) ?>
@@ -803,6 +856,44 @@ $selectedSkills = $old['skills'] ?? [];
             </form>
 
         <?php endif; ?>
+
+    </section>
+
+
+    <!-- Acknowledgement of Country -->
+
+    <section class="apply-acknowledgement"
+             aria-labelledby="apply-acknowledgement-heading">
+
+        <div class="apply-acknowledgement-container">
+
+            <div class="apply-acknowledgement-inner">
+
+                <p class="eyebrow">
+                    RESPECT AND INCLUSION
+                </p>
+
+                <h2 id="apply-acknowledgement-heading">
+                    Acknowledgement of Country
+                </h2>
+
+                <p>
+                    Creative Digital Media Agency acknowledges
+                    the Traditional Custodians of the lands
+                    throughout Australia and pays respect to
+                    Aboriginal and Torres Strait Islander Elders
+                    past and present.
+                </p>
+
+                <p>
+                    We value diversity, equality and inclusion
+                    and welcome applications from people of
+                    different backgrounds, cultures and experiences.
+                </p>
+
+            </div>
+
+        </div>
 
     </section>
 

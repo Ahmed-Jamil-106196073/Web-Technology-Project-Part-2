@@ -2706,3 +2706,198 @@ nav a[aria-current="page"] {
     }
 
 }
+
+/* Home page hero layout */
+.agency-hero-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 40px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Hero text */
+.agency-hero-content {
+    min-width: 0;
+    text-align: left;
+}
+
+/* Agency image */
+.agency-image {
+    width: 100%;
+    max-width: 550px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.agency-image img {
+    display: block;
+    width: 100%;
+    max-width: 550px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Image acknowledgement */
+.agency-image figcaption {
+    margin-top: 10px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.agency-image figcaption a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.agency-image figcaption a:hover {
+    text-decoration-thickness: 2px;
+}
+
+.agency-image figcaption a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+}
+
+/* Mobile layout */
+@media screen and (max-width: 768px) {
+    .agency-hero-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .agency-hero-content {
+        text-align: center;
+    }
+
+    .agency-image {
+        max-width: 450px;
+    }
+
+    .agency-image img {
+        border-radius: 12px;
+    }
+
+    .agency-image figcaption {
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   FINAL DESIGN AND ACCESSIBILITY IMPROVEMENTS
+   ========================================= */
+
+/* Background graphics */
+
+.hero {
+    background-image:
+        radial-gradient(
+            circle at 85% 25%,
+            rgba(196, 243, 107, 0.12),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            #17231f,
+            #263c2f
+        );
+}
+
+/* Card borders and shadows */
+
+.service-card,
+.info-card,
+.member-card,
+.project-link-card,
+.group-info-card {
+    border: 1px solid #cbd5c7;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Group photo border for future use */
+
+.group-photo {
+    border: 4px solid #527e1c;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+/* Improved text contrast */
+
+.eyebrow,
+.card-number,
+.detail-label,
+.job-reference {
+    color: #365714;
+}
+
+.hero .eyebrow {
+    color: #c4f36b;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: #5b6861;
+}
+
+/* Improved input borders */
+
+.form-group input:not([type="radio"]):not([type="checkbox"]),
+.form-group select,
+.form-group textarea,
+.search-controls input {
+    border-color: #7b897e;
+}
+
+/* Keyboard accessibility */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #365714;
+    outline-offset: 4px;
+}
+
+.site-header a:focus-visible,
+.site-footer a:focus-visible,
+.hero a:focus-visible {
+    outline-color: #c4f36b;
+}
+
+/* Accessible links */
+
+.section-copy a,
+.home-description a,
+.acknowledgement-section a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .service-card:hover,
+    .member-card:hover,
+    .team-quote-card:hover {
+        transform: none;
+    }
+}

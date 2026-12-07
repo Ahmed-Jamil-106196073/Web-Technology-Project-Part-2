@@ -200,7 +200,7 @@ $jobCount = count($jobs);
 
     <title>Careers &amp; Job Listings | Creative Digital Media Agency</title>
 
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles/style.css">
 
     <style>
 
