@@ -160,7 +160,7 @@ function escape($value) {
 
     <title>Manager Dashboard</title>
 
-    <link rel="stylesheet" href="style.css?v=4">
+    <link rel="stylesheet" href="styles/style.css?v=4">
 
 </head>
 

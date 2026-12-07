@@ -7,12 +7,12 @@
 
     <meta name="description" content="Creative Digital Media Agency recruitment website">
     <meta name="keywords" content="Creative Digital, Web Design, Careers, Digital Media">
-    <meta name="author" content="Creative Digital Media Agency">
+    <meta name="author" content="Ahmed Yaser Jamil">
 
     <title>Creative Digital Media Agency | Home</title>
 
     <!-- External CSS -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="styles/style.css?v=2">
 
     <!-- Embedded CSS -->
     <style>
@@ -26,13 +26,16 @@
 <body>
 
     <!-- HEADER -->
-<?php include 'includes/header.inc'; ?>
-
+    <?php include 'includes/header.inc'; ?>
 
     <main>
 
-        <!-- HERO SECTION -->
-        <section id="home" class="hero home-hero">
+       <!-- HERO SECTION -->
+<section id="home" class="hero home-hero">
+
+    <div class="agency-hero-layout">
+
+        <div class="agency-hero-content">
 
             <p class="eyebrow">WELCOME TO OUR CREATIVE AGENCY</p>
 
@@ -53,7 +56,26 @@
                 Explore Careers &rarr;
             </a>
 
-        </section>
+        </div>
+
+        <figure class="agency-image">
+
+            <img src="images/agency.jpg"
+                 alt="Creative design workspace with graphic design software and digital tools">
+
+            <figcaption>
+                Image source:
+                <a href="https://images.unsplash.com/photo-1626785774573-4b799315345d"
+                   target="_blank" rel="noopener noreferrer">
+                    Unsplash
+                </a>
+            </figcaption>
+
+        </figure>
+
+    </div>
+
+</section>
 
 
         <!-- ABOUT SECTION -->
@@ -382,7 +404,7 @@
                     </p>
 
                     <a
-                        href="https://github.com/Ahmed-Jamil-106196073/Web-Technology-Project-Part-1v2"
+                        href="https://github.com/Ahmed-Jamil-106196073/Web-Technology-Project-Part-2.git"
                         class="button"
                         target="_blank"
                         rel="noopener noreferrer">
@@ -422,7 +444,6 @@
 
 
     <!-- FOOTER -->
-
     <?php include 'includes/footer.inc'; ?>
 
 </body>

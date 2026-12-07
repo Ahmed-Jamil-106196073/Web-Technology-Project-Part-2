@@ -117,7 +117,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
           content="width=device-width, initial-scale=1.0">
 
     <title>Manager Login</title>
-    <link rel="stylesheet" href="style.css?v=2">
+    <link rel="stylesheet" href="styles/style.css?v=2">
 </head>
 
 <body class="manager-page">

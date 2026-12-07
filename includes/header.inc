@@ -6,7 +6,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 
         <a href="index.php" class="brand">
             <img
-                src="Images/logo.png"
+                src="images/logo.png"
                 alt="Creative Digital Media Agency Logo"
                 class="site-logo">
         </a>

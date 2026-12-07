@@ -3,7 +3,7 @@
   <div class="footer-content">
     <a href="index.php" class="footer-brand">
       <img
-        src="Images/logo.png"
+        src="images/logo.png"
         alt="Creative Digital Media Agency Logo"
         class="footer-logo"
       />
