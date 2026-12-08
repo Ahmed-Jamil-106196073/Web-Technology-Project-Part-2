@@ -558,7 +558,7 @@ require_once("settings.php");
 
         <?php
 
-        $sql = "SELECT full_name, project_role, contribution
+        $sql = "SELECT full_name, student_id, project_role, contribution
                 FROM team_members
                 ORDER BY member_id ASC";
 
@@ -568,49 +568,50 @@ require_once("settings.php");
 
         ?>
 
-            <dl class="contributions-list">
+            <div class="table-container">
 
-                <?php while ($row = $result->fetch_assoc()): ?>
+    <table class="fun-facts-table">
 
-                    <div class="member-card">
+        <caption>Team Members and Project Contributions</caption>
 
-                        <dt>
-                            <?= htmlspecialchars(
-                                $row['full_name'],
-                                ENT_QUOTES,
-                                'UTF-8'
-                            ) ?>
-                        </dt>
+        <thead>
+            <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Student ID</th>
+                <th scope="col">Project Role</th>
+                <th scope="col">Contributions</th>
+            </tr>
+        </thead>
 
-                        <dd class="student-id">
+        <tbody>
 
-                            <strong>Role:</strong>
+            <?php while ($row = $result->fetch_assoc()): ?>
 
-                            <?= htmlspecialchars(
-                                $row['project_role'],
-                                ENT_QUOTES,
-                                'UTF-8'
-                            ) ?>
+                <tr>
+                    <th scope="row">
+                        <?= htmlspecialchars($row['full_name'], ENT_QUOTES, 'UTF-8') ?>
+                    </th>
 
-                        </dd>
+                    <td>
+                        <?= htmlspecialchars($row['student_id'], ENT_QUOTES, 'UTF-8') ?>
+                    </td>
 
-                        <dd>
+                    <td>
+                        <?= htmlspecialchars($row['project_role'], ENT_QUOTES, 'UTF-8') ?>
+                    </td>
 
-                            <strong>Contribution:</strong>
+                    <td>
+                        <?= htmlspecialchars($row['contribution'], ENT_QUOTES, 'UTF-8') ?>
+                    </td>
+                </tr>
 
-                            <?= htmlspecialchars(
-                                $row['contribution'],
-                                ENT_QUOTES,
-                                'UTF-8'
-                            ) ?>
+            <?php endwhile; ?>
 
-                        </dd>
+        </tbody>
 
-                    </div>
+    </table>
 
-                <?php endwhile; ?>
-
-            </dl>
+</div>
 
         <?php else: ?>
 

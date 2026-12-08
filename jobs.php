@@ -1,4 +1,3 @@
-
 <?php
 if (session_status() === PHP_SESSION_NONE) { session_start(); }
 
@@ -57,7 +56,7 @@ function jobListItems($value): array
         array_filter(
             array_map(static function ($item) {
                 return trim(
-                    preg_replace('/^\s*(?:[-*â€¢]|\d+[.)])\s*/u', '', $item)
+                    preg_replace('/^\s*(?:[-*\x{2022}]|\d+[.)])\s*/u', '', $item)
                 );
             }, $parts),
             'strlen'

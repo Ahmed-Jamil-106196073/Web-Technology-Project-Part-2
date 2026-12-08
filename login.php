@@ -1,5 +1,6 @@
 <?php
 session_start();
+header('Cache-Control: no-store');
 require_once 'settings.php';
 
 $error = "";
@@ -36,7 +37,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     if (!hash_equals(
         $_SESSION['login_csrf'],
-        (string) ($_POST['csrf_token'] ?? '')
+        (is_string($_POST['csrf_token'] ?? null) ? $_POST['csrf_token'] : '')
     )) {
         $error = "Invalid request. Please try again.";
 
@@ -49,8 +50,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 
     } else {
 
-        $username = trim($_POST['username'] ?? '');
-        $password = $_POST['password'] ?? '';
+        $username = trim(is_string($_POST['username'] ?? null) ? $_POST['username'] : '');
+        $password = is_string($_POST['password'] ?? null) ? $_POST['password'] : '';
 
         if ($username === "" || $password === "") {
 
@@ -117,7 +118,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
           content="width=device-width, initial-scale=1.0">
 
     <title>Manager Login</title>
-    <link rel="stylesheet" href="styles/style.css?v=2">
+    <link rel="stylesheet" href="styles/style.css?v=4">
 </head>
 
 <body class="manager-page">

@@ -108,7 +108,7 @@ $selectedSkills = $old['skills'] ?? [];
 
     <title>Apply Now | Creative Digital Media Agency</title>
 
-    <link rel="stylesheet" href="styles/style.css?v=3">
+    <link rel="stylesheet" href="styles/style.css?v=4">
 
     <style>
 

@@ -1,5 +1,6 @@
 <?php
 session_start();
+header('Cache-Control: no-store');
 
 if (!isset($_SESSION['manager_id'])) {
     header("Location: login.php");
@@ -37,7 +38,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Delete applications by job reference
     if ($action === 'delete') {
 
-        $job_ref = trim($_POST['delete_ref'] ?? '');
+        $job_ref = trim(is_string($_POST['delete_ref'] ?? null) ? $_POST['delete_ref'] : '');
 
         if ($job_ref === "" || strlen($job_ref) > 5) {
             $error = "Enter a valid job reference.";
@@ -97,9 +98,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // Search filters
-$job_ref = trim($_GET['job_ref'] ?? '');
-$first_name = trim($_GET['first_name'] ?? '');
-$last_name = trim($_GET['last_name'] ?? '');
+$job_ref = trim(is_string($_GET['job_ref'] ?? null) ? $_GET['job_ref'] : '');
+$first_name = trim(is_string($_GET['first_name'] ?? null) ? $_GET['first_name'] : '');
+$last_name = trim(is_string($_GET['last_name'] ?? null) ? $_GET['last_name'] : '');
 
 // Allowed sorting fields
 $allowed_sort = [
