@@ -1,5 +1,7 @@
 
 <?php
+if (session_status() === PHP_SESSION_NONE) { session_start(); }
+
 /*
     Creative Digital Media Agency
     Project Part 2 - Job Listings Page
@@ -55,7 +57,7 @@ function jobListItems($value): array
         array_filter(
             array_map(static function ($item) {
                 return trim(
-                    preg_replace('/^\s*(?:[-*•]|\d+[.)])\s*/u', '', $item)
+                    preg_replace('/^\s*(?:[-*â€¢]|\d+[.)])\s*/u', '', $item)
                 );
             }, $parts),
             'strlen'
@@ -200,7 +202,7 @@ $jobCount = count($jobs);
 
     <title>Careers &amp; Job Listings | Creative Digital Media Agency</title>
 
-    <link rel="stylesheet" href="styles/style.css">
+    <link rel="stylesheet" href="styles/style.css?v=4">
 
     <style>
 

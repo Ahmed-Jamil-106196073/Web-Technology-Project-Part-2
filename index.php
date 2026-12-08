@@ -1,3 +1,9 @@
+<?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -12,7 +18,7 @@
     <title>Creative Digital Media Agency | Home</title>
 
     <!-- External CSS -->
-    <link rel="stylesheet" href="styles/style.css?v=2">
+    <link rel="stylesheet" href="styles/style.css?v=4">
 
     <!-- Embedded CSS -->
     <style>
@@ -30,53 +36,52 @@
 
     <main>
 
-       <!-- HERO SECTION -->
-<section id="home" class="hero home-hero">
+        <!-- HERO SECTION -->
+        <section id="home" class="hero home-hero">
 
-    <div class="agency-hero-layout">
+            <div class="agency-hero-layout">
 
-        <div class="agency-hero-content">
+                <div class="agency-hero-content">
 
-            <p class="eyebrow">WELCOME TO OUR CREATIVE AGENCY</p>
+                    <p class="eyebrow">WELCOME TO OUR CREATIVE AGENCY</p>
 
-            <h1>Creativity starts here.</h1>
+                    <h1>Creativity starts here.</h1>
 
-            <p class="hero-text">
-                We are Creative Digital Media Agency,
-                specialising in web design, branding,
-                and digital content creation.
-            </p>
+                    <p class="hero-text">
+                        We are Creative Digital Media Agency,
+                        specialising in web design, branding,
+                        and digital content creation.
+                    </p>
 
-            <p class="hero-text">
-                Our mission is to help businesses create
-                professional and engaging digital experiences.
-            </p>
+                    <p class="hero-text">
+                        Our mission is to help businesses create
+                        professional and engaging digital experiences.
+                    </p>
 
-            <a href="jobs.php" class="button">
-                Explore Careers &rarr;
-            </a>
+                    <a href="jobs.php" class="button">
+                        Explore Careers &rarr;
+                    </a>
 
-        </div>
+                </div>
 
-        <figure class="agency-image">
+                <figure class="agency-image">
 
-            <img src="images/agency.jpg"
-                 alt="Creative design workspace with graphic design software and digital tools">
+                    <img src="images/agency.jpg"
+                         alt="Creative design workspace with graphic design software and digital tools">
 
-            <figcaption>
-                Image source:
-                <a href="https://images.unsplash.com/photo-1626785774573-4b799315345d"
-                   target="_blank" rel="noopener noreferrer">
-                    Unsplash
-                </a>
-            </figcaption>
+                    <figcaption>
+                        Image source:
+                        <a href="https://images.unsplash.com/photo-1626785774573-4b799315345d"
+                           target="_blank" rel="noopener noreferrer">
+                            Unsplash
+                        </a>
+                    </figcaption>
 
-        </figure>
+                </figure>
 
-    </div>
+            </div>
 
-</section>
-
+        </section>
 
         <!-- ABOUT SECTION -->
         <section id="about" class="section home-about">
@@ -114,7 +119,6 @@
 
         </section>
 
-
         <!-- SERVICES SECTION -->
         <section id="services" class="section home-services">
 
@@ -146,7 +150,6 @@
 
                 </article>
 
-
                 <!-- SERVICE 2 -->
                 <article class="service-card">
 
@@ -160,7 +163,6 @@
 
                 </article>
 
-
                 <!-- SERVICE 3 -->
                 <article class="service-card">
 
@@ -173,7 +175,6 @@
                     </p>
 
                 </article>
-
 
                 <!-- SERVICE 4 -->
                 <article class="service-card">
@@ -191,7 +192,6 @@
             </div>
 
         </section>
-
 
         <!-- CAREERS SECTION -->
         <section id="careers" class="section home-careers">
@@ -234,7 +234,6 @@
             </div>
 
         </section>
-
 
         <!-- SEARCH SECTION -->
         <section class="section search-section">
@@ -280,7 +279,6 @@
             </form>
 
         </section>
-
 
         <!-- COMPANY INFORMATION TABLE -->
         <section class="section company-table-section">
@@ -344,7 +342,6 @@
 
         </section>
 
-
         <!-- ACKNOWLEDGEMENT OF COUNTRY -->
         <section class="section acknowledgement-section">
 
@@ -373,7 +370,6 @@
             </p>
 
         </section>
-
 
         <!-- PROJECT LINKS SECTION -->
         <section id="project-links" class="section project-links">
@@ -413,7 +409,6 @@
 
                 </article>
 
-
                 <!-- JIRA PROJECT -->
                 <article class="project-link-card">
 
@@ -441,7 +436,6 @@
         </section>
 
     </main>
-
 
     <!-- FOOTER -->
     <?php include 'includes/footer.inc'; ?>

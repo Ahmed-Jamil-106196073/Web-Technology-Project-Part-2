@@ -1,4 +1,8 @@
 <?php
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 /*
     Creative Digital Media Agency
     Group 6 - HTML Warriors
@@ -34,7 +38,7 @@ require_once("settings.php");
 
     <title>About Us | Creative Digital Media Agency</title>
 
-    <link rel="stylesheet" href="styles/style.css?v=3">
+    <link rel="stylesheet" href="styles/style.css?v=4">
 
     <style>
 
